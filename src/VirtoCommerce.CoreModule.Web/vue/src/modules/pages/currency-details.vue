@@ -120,9 +120,8 @@ form.setBaseline();
 const { loading, action: save } = useAsync(async () => {
   await (isNew.value ? currencyApi.create(item.value) : currencyApi.update(item.value));
   notification.success(t("CORE.COMMON.SAVED"));
-  form.setBaseline();
   await callParent("reload");
-  await closeSelf();
+  await closeSelf({ force: true });
 });
 
 const toolbar = ref<IBladeToolbar[]>([
@@ -152,9 +151,8 @@ const toolbar = ref<IBladeToolbar[]>([
     async clickHandler() {
       if (await showConfirmation(t("CORE.CURRENCIES.DELETE_CONFIRM", { code: item.value.code }))) {
         await currencyApi.remove([item.value.code]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },
