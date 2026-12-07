@@ -12,7 +12,7 @@ const onCoreModule = (blade?: { param?: string }) => blade?.param === "VirtoComm
 
 registerExternalWidget({
   id: "CoreCurrencies",
-  title: "Currencies",
+  title: "CORE.CURRENCIES.TITLE",
   component: markRaw(CurrenciesWidget),
   targetBlades: ["PlatformModuleDetails"],
   isVisible: onCoreModule,
@@ -21,7 +21,7 @@ registerExternalWidget({
 // the Catalog plugin opens the "CorePackageTypes" blade, and this widget makes them reachable from Core's details too.
 registerExternalWidget({
   id: "CorePackageTypes",
-  title: "Package types",
+  title: "CORE.PACKAGE_TYPES.TITLE",
   component: markRaw(PackageTypesWidget),
   targetBlades: ["PlatformModuleDetails"],
   isVisible: onCoreModule,
