@@ -94,9 +94,8 @@ const { loading: unitsLoading, action: loadUnits } = useAsync(async () => {
 const { loading: saveLoading, action: save } = useAsync(async () => {
   await (isNew.value ? packageTypeApi.create(item.value) : packageTypeApi.update(item.value));
   notification.success(t("CORE.COMMON.SAVED"));
-  form.setBaseline();
   await callParent("reload");
-  await closeSelf();
+  await closeSelf({ force: true });
 });
 
 const loading = useLoading(unitsLoading, saveLoading);
@@ -126,9 +125,8 @@ const toolbar = ref<IBladeToolbar[]>([
     async clickHandler() {
       if (await showConfirmation(t("CORE.PACKAGE_TYPES.DELETE_CONFIRM", { name: item.value.name }))) {
         await packageTypeApi.remove([item.value.id!]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },
