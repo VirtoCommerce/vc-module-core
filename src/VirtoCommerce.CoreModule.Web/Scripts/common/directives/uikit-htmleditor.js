@@ -1,4 +1,4 @@
-angular.module('virtoCommerce.coreModule.common').directive('vcUkHtmleditor', [function () {
+angular.module('virtoCommerce.coreModule.common').directive('vcUkHtmleditor', ['$sanitize', function ($sanitize) {
     return {
         restrict: 'A',
         require: 'ngModel',
@@ -26,10 +26,10 @@ angular.module('virtoCommerce.coreModule.common').directive('vcUkHtmleditor', [f
             scope.$on('$destroy', function () {
                 resizeObserver.disconnect();
             });
-            //Besides inline scripts need to also eliminate inline event handlers on preview
-            htmlEditor.on('render', function (event, uiEditor) {
-                uiEditor.currentvalue = uiEditor.currentvalue.replace(/<(script|style)\b[^<]*(?:(?!<\/(script|style))<[^<]*)*<\/(script|style)[>\s]/img, '');
-                htmlEditor.replaceInPreview(/(?:<[^>]+\s)((on\S+)=["']?((?:.(?!["']?\s+(?:\S+)=|[>"']))+.)["']?)/ig, eventReplacer);
+            //The preview is written into a same-origin iframe, so only sanitized markup may reach it.
+            //renderLate handlers run in order: UIkit converts markdown first, then this handler sanitizes the result.
+            htmlEditor.on('renderLate', function (event, uiEditor) {
+                uiEditor.currentvalue = sanitizePreview(uiEditor.currentvalue);
             });
             htmlEditor.addButtons({
                 headerFirst: { label: 'H1', title: 'First level header' },
@@ -107,11 +107,11 @@ angular.module('virtoCommerce.coreModule.common').directive('vcUkHtmleditor', [f
                 addActions(htmlEditor, codeMirror.getMode().name);
             });
 
-            function eventReplacer(match) {
-                if (match && match.matches && match.matches.length > 1) {
-                    return match.matches[0].replace(match.matches[1], '');
-                } else {
-                    return undefined;
+            function sanitizePreview(html) {
+                try {
+                    return $sanitize(html || '');
+                } catch {
+                    return '';
                 }
             }
 
