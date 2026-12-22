@@ -2992,7 +2992,7 @@ __metadata:
     cross-env: "npm:^7.0.3"
     sass: "npm:^1.87.0"
     typescript: "npm:^5.8.3"
-    vite: "npm:^6.3.3"
+    vite: "npm:^6.4.6"
     vue: "npm:^3.5.30"
     vue-router: "npm:^5.0.3"
     vue-tsc: "npm:^3.2.5"
@@ -5736,61 +5736,6 @@ __metadata:
   peerDependencies:
     vite: ">=3"
   checksum: 10/39b53c653e19b8df57113edadb37e238fbf7143327751541838439de70d2410cc4e134ac742ef7fae8f3acae068ca8d37b18a0ed11064f2a3f2bf102b66431d1
-  languageName: node
-  linkType: hard
-
-"vite@npm:^6.3.3":
-  version: 6.4.4
-  resolution: "vite@npm:6.4.4"
-  dependencies:
-    esbuild: "npm:^0.25.0"
-    fdir: "npm:^6.4.4"
-    fsevents: "npm:~2.3.3"
-    picomatch: "npm:^4.0.2"
-    postcss: "npm:^8.5.3"
-    rollup: "npm:^4.34.9"
-    tinyglobby: "npm:^0.2.13"
-  peerDependencies:
-    "@types/node": ^18.0.0 || ^20.0.0 || >=22.0.0
-    jiti: ">=1.21.0"
-    less: "*"
-    lightningcss: ^1.21.0
-    sass: "*"
-    sass-embedded: "*"
-    stylus: "*"
-    sugarss: "*"
-    terser: ^5.16.0
-    tsx: ^4.8.1
-    yaml: ^2.4.2
-  dependenciesMeta:
-    fsevents:
-      optional: true
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-    jiti:
-      optional: true
-    less:
-      optional: true
-    lightningcss:
-      optional: true
-    sass:
-      optional: true
-    sass-embedded:
-      optional: true
-    stylus:
-      optional: true
-    sugarss:
-      optional: true
-    terser:
-      optional: true
-    tsx:
-      optional: true
-    yaml:
-      optional: true
-  bin:
-    vite: bin/vite.js
-  checksum: 10/26145545fc7488ccbc00180992f929a7fff8f30cb83cff37a69b2b8a6a24730044121d69b891125196ee1704c82d6a9afec13d31f0fa10d2282304816ff2586c
   languageName: node
   linkType: hard
 
